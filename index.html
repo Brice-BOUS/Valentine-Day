@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Veux-tu être ma Valentine, celle qui aura l'honneur de faire sa vie avec moi, le seul☝🏾 et l'unique☝🏾 Japhet Brice🦦 ? 💘</title>
+  <style>
+    /* --- CSS ici --- */
+    /* === CSS pour la page initiale === */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #fff0f5;
+  overflow-x: hidden;
+}
+
+#question {
+  font-size: 28px;
+  margin-top: 80px;
+}
+
+button {
+  font-size: 20px;
+  padding: 10px 25px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+/* === CSS pour la page finale === */
+.final {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(#ffe6f0, #fff);
+  text-align: center;
+}
+
+.final h1 {
+  margin-top: 40px;
+  font-size: 42px;
+  animation: pop 1s infinite alternate;
+}
+
+.cupidon {
+  font-size: 120px;
+  margin: 20px 0;
+}
+
+.fall {
+  position: absolute;
+  top: -50px;
+  animation: fall linear infinite;
+  font-size: 30px;
+}
+
+@keyframes pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+  </style>
+</head>
+<body>
+
+  <div id="question">Veux-tu être ma Valentine, celle qui aura l'honneur de faire sa vie avec moi, le seul☝🏾 et l'unique☝🏾 Japhet Brice🦦 ? 💘</div>
+  <button id="yes">Oui</button>
+  <button id="no">Non</button>
+
+  <script>
+    /* --- JS ici --- */
+    let size = 28;
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+const question = document.getElementById("question");
+
+// NON → le texte grossit
+no.onclick = () => {
+  size += 15;
+  question.style.fontSize = size + "px";
+};
+
+// OUI → page finale + confettis, cœurs, roses, cupidon + musique
+yes.onclick = () => {
+  document.body.innerHTML = `
+    <div class="final">
+      <h1>💘 Yes babe! I need you, I want you, Je dis oui pour toi, pour nous, pour toujours 💘</h1>
+      <div class="cupidon">👼</div>
+    </div>
+    <audio autoplay>
+      <source src="careless_whisper.mp3" type="audio/mpeg">
+    </audio>
+  `;
+
+  // Confettis / cœurs / roses
+  const symbols = ["🎉", "💖", "🌹"];
+  for (let i = 0; i < 40; i++) {
+    const el = document.createElement("div");
+    el.className = "fall";
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = 2 + Math.random() * 3 + "s";
+    document.body.appendChild(el);
+  }
+};
+  </script>
+
+</body>
+</html>
